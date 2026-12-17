@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hipointkid — делаю сайты</title>
+<meta name="claude:search" content="Сайт-портфолио веб-разработчика hipointkid. Красно-чёрный тёмный дизайн, большой логотип, примеры работ, услуги и контакт в Telegram. Похож на личную страницу фрилансера-верстальщика.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@600;700;800;900&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050304; --ink:#f4eeee; --mute:#a99a9c; --red:#ff2a3d; --deep:#8c0a1a; --line:rgba(255,255,255,.12);
+  --fd:"Montserrat Alternates","Arial Black",system-ui,sans-serif; --fb:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;background:var(--bg)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--fb);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:8px}
+
+/* ambient light behind everything */
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.55}
+.o1{width:46vw;height:46vw;left:-12vw;top:-10vw;background:radial-gradient(circle,var(--red),transparent 65%);animation:dr 26s ease-in-out infinite alternate}
+.o2{width:40vw;height:40vw;right:-14vw;top:38vh;background:radial-gradient(circle,#c4001a,transparent 65%);animation:dr 32s ease-in-out infinite alternate-reverse}
+@keyframes dr{to{transform:translate(6vw,8vh) scale(1.12)}}
+
+.glass{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.025));
+  backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid var(--line);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.05),inset 1px 0 0 rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.55)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 60% at 15% -10%,rgba(255,255,255,.22),transparent 55%)}
+
+main,header,footer{position:relative;z-index:1}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* nav */
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:20;margin:14px auto 0;width:min(1120px,100% - 28px);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 22px;border-radius:999px}
+nav b{font:700 15px var(--fd);letter-spacing:-.01em}
+nav .links{display:flex;gap:6px;align-items:center}
+nav .links a{padding:8px 14px;border-radius:99px;color:var(--mute);font-size:15px;transition:color .2s,background .2s}
+nav .links a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:16px;border:1px solid var(--line);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:linear-gradient(180deg,#ff4658,#d4091f);border-color:rgba(255,255,255,.35);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 10px 36px rgba(255,42,61,.45);color:#fff}
+.btn.red:hover{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 14px 46px rgba(255,42,61,.65)}
+nav .btn{padding:9px 18px;font-size:15px}
+
+/* hero */
+.hero{min-height:calc(100svh - 80px);display:flex;flex-direction:column;justify-content:center;padding:60px 0 40px;position:relative}
+.hero h1{font:900 clamp(46px,13.4vw,188px)/.92 var(--fd);letter-spacing:-.04em;margin:0;position:relative;white-space:nowrap}
+.hero h1 span{display:block;background:linear-gradient(180deg,#fff 20%,#ffb3ba 60%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lens{position:absolute;width:clamp(120px,24vw,320px);aspect-ratio:1;border-radius:50%;right:6%;top:50%;margin-top:calc(clamp(120px,24vw,320px) / -2 - 20px);z-index:2;
+  backdrop-filter:blur(3px) saturate(220%) brightness(1.25) contrast(1.1);-webkit-backdrop-filter:blur(3px) saturate(220%) brightness(1.25) contrast(1.1);
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),rgba(255,255,255,.04) 55%,rgba(255,60,80,.18));
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:inset 0 3px 2px rgba(255,255,255,.55),inset 0 -14px 30px rgba(255,42,61,.28),0 30px 80px rgba(255,42,61,.35);
+  transition:transform .25s ease-out;pointer-events:none}
+.hero p.lead{max-width:34em;color:var(--mute);font-size:clamp(18px,2.2vw,22px);margin:34px 0 30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn:not(.red){background:rgba(255,255,255,.05)}
+
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;margin:30px 0 0;background:rgba(255,255,255,.02)}
+.marquee div{display:flex;width:max-content;gap:36px;font:700 20px var(--fd);color:var(--mute);animation:mq 38s linear infinite;white-space:nowrap}
+.marquee i{color:var(--red);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:110px 0 0}
+h2{font:700 clamp(30px,5vw,56px)/1.05 var(--fd);letter-spacing:-.04em;margin:0 0 18px}
+.sub{color:var(--mute);max-width:36em;margin:0 0 44px}
+
+/* work */
+.work{display:grid;grid-template-columns:1.15fr 1fr;gap:0;border-radius:32px;overflow:hidden}
+.shot{padding:34px;display:flex;align-items:center;background:radial-gradient(80% 80% at 30% 30%,rgba(255,42,61,.28),transparent 70%)}
+.win{width:100%;border-radius:16px;overflow:hidden;background:#0d0716;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 70px rgba(0,0,0,.7);transform:rotate(-1.6deg);transition:transform .4s}
+.work:hover .win{transform:rotate(0)}
+.bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#1a1224}
+.bar s{width:9px;height:9px;border-radius:50%;background:#4a3d57;text-decoration:none}
+.bar s:first-child{background:#ff5f57}.bar s:nth-child(2){background:#febc2e}.bar s:nth-child(3){background:#28c840}
+.bar em{flex:1;margin-left:10px;background:#0d0716;border-radius:99px;padding:2px 12px;font:500 11px var(--fb);color:#9d8fb0;font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg{padding:16px 18px 22px;background:radial-gradient(90% 70% at 70% 0%,#4b1d86,transparent 70%),#0d0716}
+.pn{display:flex;justify-content:space-between;align-items:center;font:600 10px var(--fb);color:#cbb8ee;margin-bottom:26px}
+.pn b{font:700 11px var(--fd);color:#fff}
+.pn span{display:flex;gap:10px}.pn u{text-decoration:none;opacity:.7}
+.pg h3{font:900 clamp(26px,4.5vw,44px)/1 var(--fd);margin:0 0 8px;letter-spacing:-.04em;color:#fff}
+.pg p{font:400 10.5px/1.45 var(--fb);color:#c4b3e3;max-width:24em;margin:0 0 14px}
+.pb{display:flex;gap:6px;margin-bottom:18px}
+.pb i{font:600 10px var(--fb);font-style:normal;padding:6px 12px;border-radius:99px;background:#9a5cf2;color:#fff}
+.pb i+i{background:rgba(255,255,255,.1)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pc div{border-radius:10px;padding:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font:600 10px var(--fb);color:#fff}
+.pc div small{display:block;font:400 9px var(--fb);color:#b9a6dd;margin-top:3px}
+.info{padding:44px 40px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.info h3{font:700 clamp(26px,3.4vw,38px)/1.05 var(--fd);letter-spacing:-.035em;margin:0}
+.info p{margin:0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.chips span{padding:6px 14px;border-radius:99px;font-size:14px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.facts div{padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.facts b{display:block;font:700 22px var(--fd);color:var(--red);letter-spacing:-.03em}
+.facts small{color:var(--mute);font-size:13px;line-height:1.3;display:block}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border-radius:28px;padding:30px 28px 34px;min-height:250px;display:flex;flex-direction:column;gap:10px}
+.card:nth-child(2){margin-top:36px}
+.card:nth-child(3){margin-top:72px}
+.card h3{font:700 22px/1.15 var(--fd);letter-spacing:-.03em;margin:auto 0 0}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.dot{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ff8d98,var(--red) 55%,var(--deep));box-shadow:inset 0 2px 2px rgba(255,255,255,.6),0 10px 28px rgba(255,42,61,.5)}
+
+/* contact */
+.contact{border-radius:36px;padding:clamp(34px,6vw,76px);text-align:left;overflow:hidden}
+.contact h2{font-size:clamp(34px,6.4vw,84px);margin-bottom:22px}
+.contact p{color:var(--mute);max-width:30em;margin:0 0 30px}
+footer{padding:50px 0 40px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:900px){
+  .work{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+  .card:nth-child(n){margin-top:0;min-height:0}
+  .info{padding:30px 24px}
+  .lens{right:2%}
+  nav .links a:not(.btn){display:none}
+}
+@media (max-width:480px){.facts{grid-template-columns:1fr 1fr}.shot{padding:18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+
+<nav class="glass">
+  <b>hipointkid</b>
+  <div class="links">
+    <a href="#work">Работы</a><a href="#do">Что делаю</a>
+    <a class="btn red" href="https://t.me/dawbaepka" target="_blank" rel="noopener">Telegram</a>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div class="lens" id="lens" aria-hidden="true"></div>
+  <h1><span>hipoint</span><span>kid</span></h1>
+  <p class="lead">Делаю сайты, которые хочется листать: лендинги, портфолио и страницы для проектов. От идеи до рабочей ссылки.</p>
+  <div class="cta">
+    <a class="btn red" href="https://t.me/dawbaepka" target="_blank" rel="noopener">Написать в Telegram</a>
+    <a class="btn" href="#work">Смотреть работы</a>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Сайты</span><i>✦</i><span>Дизайн</span><i>✦</i><span>Вёрстка</span><i>✦</i><span>Анимации</span><i>✦</i><span>Лендинги</span><i>✦</i><span>Адаптив</span><i>✦</i>
+  <span>Сайты</span><i>✦</i><span>Дизайн</span><i>✦</i><span>Вёрстка</span><i>✦</i><span>Анимации</span><i>✦</i><span>Лендинги</span><i>✦</i><span>Адаптив</span><i>✦</i>
+</div></div>
+
+<main class="wrap">
+  <section id="work">
+    <h2>Работы</h2>
+    <p class="sub">Последний проект: сайт команды, которая делает программы для Windows.</p>
+
+    <article class="work glass">
+      <div class="shot">
+        <div class="win" role="img" aria-label="Превью сайта LSDTEAM">
+          <div class="bar"><s></s><s></s><s></s><em>aqualorv.github.io/lsdteam</em></div>
+          <div class="pg">
+            <div class="pn"><b>LSDTEAM</b><span><u>Главная</u><u>Проекты</u><u>Скачать</u><u>Контакты</u></span></div>
+            <h3>LSDTEAM</h3>
+            <p>Красивые инструменты для Windows. Одна кнопка вместо десятка настроек.</p>
+            <div class="pb"><i>Скачать</i><i>Проекты</i></div>
+            <div class="pc"><div>ZAPRET RESTYLED<small>Windows 10 и 11</small></div><div>LSDTrain<small>Оверлей поверх игры</small></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <h3>LSDTEAM</h3>
+        <p>Сайт для команды, которая выпускает инструменты для Windows: ZAPRET RESTYLED и LSDTrain. Внутри проекты с описанием, кнопки скачивания прямо из релизов GitHub и понятные инструкции по установке.</p>
+        <p>Задача была простая: человек заходит и через пару секунд уже качает.</p>
+        <div class="chips"><span>Адаптивная вёрстка</span><span>Скачивание из релизов</span><span>Инструкции</span><span>GitHub Pages</span></div>
+        <div class="facts">
+          <div><b>2</b><small>проекта на странице</small></div>
+          <div><b>24</b><small>стратегии в ZAPRET RESTYLED</small></div>
+          <div><b>10 и 11</b><small>версии Windows</small></div>
+        </div>
+        <div><a class="btn red" href="https://aqualorv.github.io/lsdteam/" target="_blank" rel="noopener">Открыть сайт</a></div>
+      </div>
+    </article>
+  </section>
+
+  <section id="do">
+    <h2>Что делаю</h2>
+    <p class="sub">Беру задачу целиком: придумываю структуру, рисую, верстаю и выкладываю в сеть.</p>
+    <div class="grid">
+      <div class="card glass"><div class="dot"></div><h3>Лендинги</h3><p>Одна страница, один посыл: чтобы человек понял, что вы предлагаете, и нажал нужную кнопку.</p></div>
+      <div class="card glass"><div class="dot"></div><h3>Портфолио и визитки</h3><p>Страница о вас: работы, контакты и характер, который запоминается.</p></div>
+      <div class="card glass"><div class="dot"></div><h3>Сайты для проектов</h3><p>Для программ, команд и сообществ: описание, скачивание, инструкции и ссылки в одном месте.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact glass">
+      <h2>Нужен сайт?</h2>
+      <p>Напишите в Telegram, расскажите задачу. Отвечу, как это сделать, за какое время и сколько будет стоить.</p>
+      <a class="btn red" href="https://t.me/dawbaepka" target="_blank" rel="noopener">@dawbaepka</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap"><span>© 2026 hipointkid</span><a href="https://t.me/dawbaepka" target="_blank" rel="noopener">t.me/dawbaepka</a></footer>
+
+<script>
+(function(){
+  var l=document.getElementById('lens');
+  if(!l||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  addEventListener('pointermove',function(e){
+    var x=(e.clientX/innerWidth-.5)*-60,y=(e.clientY/innerHeight-.5)*-40;
+    l.style.transform='translate('+x+'px,'+y+'px)';
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
